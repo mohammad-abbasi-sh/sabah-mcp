@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sabah-mcp"
+version = "0.1.0"
+description = "Unofficial read-only MCP server for Sabah (Türkiye's big national newspaper) — latest news, breaking news, section listings, full article text and title search"
+readme = "README.md"
+license = { text = "PolyForm-Noncommercial-1.0.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "mcp<2",
+    "curl-cffi>=0.7,<1.0",
+    "requests>=2.32",
+]
+authors = [{ name = "Mohammad Abbasi" }]
+
+[project.scripts]
+sabah-mcp = "sabah_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sabah_mcp"]
